@@ -66,7 +66,7 @@ You need GNS3 and your own Cisco IOS image. Images belong to Cisco, so none is i
 
 1. Clone the repository to a short path, such as `C:\labs`. Dynamips on Windows does not start from a very long path.
 2. Put your c3725 image in the GNS3 images folder, under `IOS`. The project looks for `c3725-adventerprisek9-mz.124-15.T14.image`. If yours has another name, change the name in the `.gns3` file, which is plain text.
-3. Open `gns3/branch-ospf-lab.gns3`, start the three routers and wait about a minute. Then start the PCs and open their consoles right away. In GNS3 2.2.61 on Windows, a PC that is not opened in its first minute stops answering. If that happens, stop it and start it again.
+3. Open `gns3/branch-ospf-lab.gns3`, start the three routers and wait about a minute, then start the PCs. If a PC's console stays empty, the computer was too busy when that PC started. Stop the PC, wait a few seconds and start it again.
 4. On BR1, run `show ip ospf neighbor` and `show ip route ospf`.
 5. To see the failover, run `ping 192.168.1.10 -c 40` on PC-BR1, then shut down FastEthernet0/1 on HQ.
 
