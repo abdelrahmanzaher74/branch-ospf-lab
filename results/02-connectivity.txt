@@ -1,0 +1,31 @@
+PC-BR1> ping 192.168.1.10 -c 5
+84 bytes from 192.168.1.10 icmp_seq=1 ttl=62 time=63.569 ms
+84 bytes from 192.168.1.10 icmp_seq=2 ttl=62 time=76.163 ms
+84 bytes from 192.168.1.10 icmp_seq=3 ttl=62 time=49.177 ms
+84 bytes from 192.168.1.10 icmp_seq=4 ttl=62 time=62.355 ms
+84 bytes from 192.168.1.10 icmp_seq=5 ttl=62 time=61.611 ms
+
+PC-BR1> ping 192.168.30.10 -c 5
+192.168.30.10 icmp_seq=1 timeout
+84 bytes from 192.168.30.10 icmp_seq=2 ttl=61 time=93.735 ms
+84 bytes from 192.168.30.10 icmp_seq=3 ttl=61 time=93.699 ms
+84 bytes from 192.168.30.10 icmp_seq=4 ttl=61 time=107.268 ms
+84 bytes from 192.168.30.10 icmp_seq=5 ttl=61 time=93.331 ms
+
+PC-BR1> ping 203.0.113.1 -c 3
+84 bytes from 203.0.113.1 icmp_seq=1 ttl=254 time=89.605 ms
+84 bytes from 203.0.113.1 icmp_seq=2 ttl=254 time=92.752 ms
+84 bytes from 203.0.113.1 icmp_seq=3 ttl=254 time=77.081 ms
+
+PC-BR1> trace 192.168.1.10 -P 1
+trace to 192.168.1.10, 8 hops max (ICMP), press Ctrl+C to stop
+ 1   192.168.20.1   14.914 ms  15.920 ms  16.144 ms
+ 2   10.0.12.1   48.489 ms  48.430 ms  45.960 ms
+ 3   192.168.1.10   61.046 ms  62.101 ms  56.986 ms
+
+PC-BR1> trace 192.168.30.10 -P 1
+trace to 192.168.30.10, 8 hops max (ICMP), press Ctrl+C to stop
+ 1   192.168.20.1   59.995 ms  16.257 ms  16.168 ms
+ 2   10.0.12.1   62.358 ms  47.165 ms  47.081 ms
+ 3   10.0.13.2   93.676 ms  77.691 ms  78.774 ms
+ 4   192.168.30.10   94.262 ms  93.589 ms  93.621 ms

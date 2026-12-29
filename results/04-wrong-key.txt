@@ -1,0 +1,13 @@
+BR2# show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           0   FULL/  -        00:00:03    10.0.23.1       FastEthernet1/0
+1.1.1.1           0   FULL/  -        00:00:03    10.0.13.1       FastEthernet0/1
+
+BR2# show ip ospf neighbor   (after a wrong key on the HQ link)
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           0   FULL/  -        00:00:03    10.0.23.1       FastEthernet1/0
+
+BR2# show ip ospf neighbor   (after the right key is back)
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           0   FULL/  -        00:00:03    10.0.23.1       FastEthernet1/0
+1.1.1.1           0   FULL/  -        00:00:03    10.0.13.1       FastEthernet0/1

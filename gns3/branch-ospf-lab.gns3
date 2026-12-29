@@ -1,0 +1,486 @@
+{
+    "auto_close": false,
+    "auto_open": false,
+    "auto_start": false,
+    "drawing_grid_size": 25,
+    "grid_size": 75,
+    "name": "branch-ospf-lab",
+    "project_id": "23bb57dc-a7c5-4056-9b34-e64b6dec862d",
+    "revision": 9,
+    "scene_height": 1000,
+    "scene_width": 2000,
+    "show_grid": false,
+    "show_interface_labels": false,
+    "show_layers": false,
+    "snap_to_grid": false,
+    "supplier": null,
+    "topology": {
+        "computes": [],
+        "drawings": [
+            {
+                "drawing_id": "0791b10b-ceea-41dc-ba69-964518ffabf9",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"233\" height=\"20\"><text font-family=\"Segoe UI\" font-size=\"11\" fill=\"#12333c\">HQ LAN 192.168.1.0/24, area 0</text></svg>",
+                "x": 60,
+                "y": -290,
+                "z": 2
+            },
+            {
+                "drawing_id": "30da3c58-8633-4f7f-8a89-4e6670f3dc0a",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"256\" height=\"20\"><text font-family=\"Segoe UI\" font-size=\"11\" fill=\"#12333c\">BR1 LAN 192.168.20.0/24, area 20</text></svg>",
+                "x": -420,
+                "y": 150,
+                "z": 2
+            },
+            {
+                "drawing_id": "8cab4926-ba56-4da0-8b02-8ad5cb45eece",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"256\" height=\"20\"><text font-family=\"Segoe UI\" font-size=\"11\" fill=\"#12333c\">BR2 LAN 192.168.30.0/24, area 30</text></svg>",
+                "x": 300,
+                "y": 150,
+                "z": 2
+            },
+            {
+                "drawing_id": "4314e177-2309-439b-b72b-80125af5c338",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"102\" height=\"20\"><text font-family=\"Segoe UI\" font-size=\"11\" fill=\"#12333c\">10.0.12.0/30</text></svg>",
+                "x": -250,
+                "y": -90,
+                "z": 2
+            },
+            {
+                "drawing_id": "8913316e-b7f3-46ba-8c3f-f78f9fb708f3",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"102\" height=\"20\"><text font-family=\"Segoe UI\" font-size=\"11\" fill=\"#12333c\">10.0.13.0/30</text></svg>",
+                "x": 190,
+                "y": -90,
+                "z": 2
+            },
+            {
+                "drawing_id": "e17b1527-3be8-45df-a03c-81e82f8bdc17",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"233\" height=\"20\"><text font-family=\"Segoe UI\" font-size=\"11\" fill=\"#12333c\">Backup 10.0.23.0/30, cost 100</text></svg>",
+                "x": -70,
+                "y": 100,
+                "z": 2
+            }
+        ],
+        "links": [
+            {
+                "filters": {},
+                "link_id": "0e11fac1-18c9-4a5a-a36b-bc7dd5c62384",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "text": "f0/1"
+                        },
+                        "node_id": "cb4d7e26-59ad-43c7-a72a-d9251cb0a962",
+                        "port_number": 1
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "text": "f0/1"
+                        },
+                        "node_id": "8b48926b-3964-4f81-853e-b2b2ca1be756",
+                        "port_number": 1
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "ceac0a86-6e14-4bd9-b1cc-537f669ccfb0",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "text": "f1/0"
+                        },
+                        "node_id": "cb4d7e26-59ad-43c7-a72a-d9251cb0a962",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "text": "f0/1"
+                        },
+                        "node_id": "6015bd65-d870-4b50-bc53-0c7c9e5a87c5",
+                        "port_number": 1
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "1c8a1c71-5ce2-4355-9488-10fb94bb94a4",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "text": "f1/0"
+                        },
+                        "node_id": "8b48926b-3964-4f81-853e-b2b2ca1be756",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 1,
+                        "label": {
+                            "text": "f1/0"
+                        },
+                        "node_id": "6015bd65-d870-4b50-bc53-0c7c9e5a87c5",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "691b06b3-8d2f-45db-9e1b-5539c90c229b",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "text": "e0"
+                        },
+                        "node_id": "42f91f89-0f52-4755-ad1c-7a06ad896d24",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "text": "f0/0"
+                        },
+                        "node_id": "cb4d7e26-59ad-43c7-a72a-d9251cb0a962",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "bbd4e023-f1ec-46d9-a408-384ac7d4e4cc",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "text": "e0"
+                        },
+                        "node_id": "c46f934d-2c76-412e-a547-3cfdddf1e661",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "text": "f0/0"
+                        },
+                        "node_id": "8b48926b-3964-4f81-853e-b2b2ca1be756",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "f177bf4e-d359-494b-9e48-b7316a7a079d",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "text": "e0"
+                        },
+                        "node_id": "30f199df-5b16-411d-9865-b59cf3ebacf6",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "text": "f0/0"
+                        },
+                        "node_id": "6015bd65-d870-4b50-bc53-0c7c9e5a87c5",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            }
+        ],
+        "nodes": [
+            {
+                "compute_id": "local",
+                "console": 5600,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "HQ",
+                    "x": null,
+                    "y": -32
+                },
+                "locked": false,
+                "name": "HQ",
+                "node_id": "cb4d7e26-59ad-43c7-a72a-d9251cb0a962",
+                "node_type": "dynamips",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "auto_delete_disks": false,
+                    "aux": null,
+                    "clock_divisor": 8,
+                    "disk0": 16,
+                    "disk1": 0,
+                    "dynamips_id": 1,
+                    "exec_area": 16,
+                    "idlemax": 500,
+                    "idlepc": "0x60c086a8",
+                    "idlesleep": 30,
+                    "image": "c3725-adventerprisek9-mz.124-15.T14.image",
+                    "image_md5sum": "64f8c427ed48fd21bd02cf1ff254c4eb",
+                    "iomem": 5,
+                    "mac_addr": "c201.0444.0000",
+                    "mmap": true,
+                    "nvram": 256,
+                    "platform": "c3725",
+                    "ram": 128,
+                    "slot0": "GT96100-FE",
+                    "slot1": "NM-1FE-TX",
+                    "slot2": null,
+                    "sparsemem": true,
+                    "system_id": "FTX0945W0MY",
+                    "usage": "",
+                    "wic0": null,
+                    "wic1": null,
+                    "wic2": null
+                },
+                "symbol": ":/symbols/router.svg",
+                "template_id": null,
+                "width": 66,
+                "x": 0,
+                "y": -200,
+                "z": 1
+            },
+            {
+                "compute_id": "local",
+                "console": 5601,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "BR1",
+                    "x": null,
+                    "y": -32
+                },
+                "locked": false,
+                "name": "BR1",
+                "node_id": "8b48926b-3964-4f81-853e-b2b2ca1be756",
+                "node_type": "dynamips",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "auto_delete_disks": false,
+                    "aux": null,
+                    "clock_divisor": 8,
+                    "disk0": 16,
+                    "disk1": 0,
+                    "dynamips_id": 2,
+                    "exec_area": 16,
+                    "idlemax": 500,
+                    "idlepc": "0x60c086a8",
+                    "idlesleep": 30,
+                    "image": "c3725-adventerprisek9-mz.124-15.T14.image",
+                    "image_md5sum": "64f8c427ed48fd21bd02cf1ff254c4eb",
+                    "iomem": 5,
+                    "mac_addr": "c202.35f0.0000",
+                    "mmap": true,
+                    "nvram": 256,
+                    "platform": "c3725",
+                    "ram": 128,
+                    "slot0": "GT96100-FE",
+                    "slot1": "NM-1FE-TX",
+                    "slot2": null,
+                    "sparsemem": true,
+                    "system_id": "FTX0945W0MY",
+                    "usage": "",
+                    "wic0": null,
+                    "wic1": null,
+                    "wic2": null
+                },
+                "symbol": ":/symbols/router.svg",
+                "template_id": null,
+                "width": 66,
+                "x": -250,
+                "y": 60,
+                "z": 1
+            },
+            {
+                "compute_id": "local",
+                "console": 5602,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 45,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "BR2",
+                    "x": null,
+                    "y": -32
+                },
+                "locked": false,
+                "name": "BR2",
+                "node_id": "6015bd65-d870-4b50-bc53-0c7c9e5a87c5",
+                "node_type": "dynamips",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "auto_delete_disks": false,
+                    "aux": null,
+                    "clock_divisor": 8,
+                    "disk0": 16,
+                    "disk1": 0,
+                    "dynamips_id": 3,
+                    "exec_area": 16,
+                    "idlemax": 500,
+                    "idlepc": "0x60c086a8",
+                    "idlesleep": 30,
+                    "image": "c3725-adventerprisek9-mz.124-15.T14.image",
+                    "image_md5sum": "64f8c427ed48fd21bd02cf1ff254c4eb",
+                    "iomem": 5,
+                    "mac_addr": "c203.1d68.0000",
+                    "mmap": true,
+                    "nvram": 256,
+                    "platform": "c3725",
+                    "ram": 128,
+                    "slot0": "GT96100-FE",
+                    "slot1": "NM-1FE-TX",
+                    "slot2": null,
+                    "sparsemem": true,
+                    "system_id": "FTX0945W0MY",
+                    "usage": "",
+                    "wic0": null,
+                    "wic1": null,
+                    "wic2": null
+                },
+                "symbol": ":/symbols/router.svg",
+                "template_id": null,
+                "width": 66,
+                "x": 250,
+                "y": 60,
+                "z": 1
+            },
+            {
+                "compute_id": "local",
+                "console": 5603,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "PC-HQ",
+                    "x": null,
+                    "y": -40
+                },
+                "locked": false,
+                "name": "PC-HQ",
+                "node_id": "42f91f89-0f52-4755-ad1c-7a06ad896d24",
+                "node_type": "vpcs",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {},
+                "symbol": ":/symbols/vpcs_guest.svg",
+                "template_id": null,
+                "width": 65,
+                "x": 0,
+                "y": -340,
+                "z": 1
+            },
+            {
+                "compute_id": "local",
+                "console": 5605,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "PC-BR1",
+                    "x": null,
+                    "y": -40
+                },
+                "locked": false,
+                "name": "PC-BR1",
+                "node_id": "c46f934d-2c76-412e-a547-3cfdddf1e661",
+                "node_type": "vpcs",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {},
+                "symbol": ":/symbols/vpcs_guest.svg",
+                "template_id": null,
+                "width": 65,
+                "x": -250,
+                "y": 200,
+                "z": 1
+            },
+            {
+                "compute_id": "local",
+                "console": 5607,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": null,
+                    "text": "PC-BR2",
+                    "x": null,
+                    "y": -40
+                },
+                "locked": false,
+                "name": "PC-BR2",
+                "node_id": "30f199df-5b16-411d-9865-b59cf3ebacf6",
+                "node_type": "vpcs",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {},
+                "symbol": ":/symbols/vpcs_guest.svg",
+                "template_id": null,
+                "width": 65,
+                "x": 250,
+                "y": 200,
+                "z": 1
+            }
+        ]
+    },
+    "type": "topology",
+    "variables": null,
+    "version": "2.2.61",
+    "zoom": 100
+}

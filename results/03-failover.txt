@@ -1,0 +1,113 @@
+PC-BR1> ping 192.168.1.10 -c 40 -i 200 -w 200   (HQ f0/1 is shut down during this ping)
+84 bytes from 192.168.1.10 icmp_seq=1 ttl=62 time=59.682 ms
+84 bytes from 192.168.1.10 icmp_seq=2 ttl=62 time=76.774 ms
+84 bytes from 192.168.1.10 icmp_seq=3 ttl=62 time=60.177 ms
+84 bytes from 192.168.1.10 icmp_seq=4 ttl=62 time=80.064 ms
+84 bytes from 192.168.1.10 icmp_seq=5 ttl=62 time=62.996 ms
+84 bytes from 192.168.1.10 icmp_seq=6 ttl=62 time=63.225 ms
+84 bytes from 192.168.1.10 icmp_seq=7 ttl=62 time=61.807 ms
+84 bytes from 192.168.1.10 icmp_seq=8 ttl=62 time=62.287 ms
+84 bytes from 192.168.1.10 icmp_seq=9 ttl=62 time=61.234 ms
+192.168.1.10 icmp_seq=10 timeout
+192.168.1.10 icmp_seq=11 timeout
+192.168.1.10 icmp_seq=12 timeout
+192.168.1.10 icmp_seq=13 timeout
+192.168.1.10 icmp_seq=14 timeout
+192.168.1.10 icmp_seq=15 timeout
+192.168.1.10 icmp_seq=16 timeout
+192.168.1.10 icmp_seq=17 timeout
+192.168.1.10 icmp_seq=18 timeout
+192.168.1.10 icmp_seq=19 timeout
+192.168.1.10 icmp_seq=20 timeout
+192.168.1.10 icmp_seq=21 timeout
+192.168.1.10 icmp_seq=22 timeout
+192.168.1.10 icmp_seq=23 timeout
+192.168.1.10 icmp_seq=24 timeout
+84 bytes from 192.168.1.10 icmp_seq=25 ttl=61 time=94.016 ms
+84 bytes from 192.168.1.10 icmp_seq=26 ttl=61 time=93.373 ms
+84 bytes from 192.168.1.10 icmp_seq=27 ttl=61 time=93.763 ms
+84 bytes from 192.168.1.10 icmp_seq=28 ttl=61 time=93.412 ms
+84 bytes from 192.168.1.10 icmp_seq=29 ttl=61 time=123.380 ms
+84 bytes from 192.168.1.10 icmp_seq=30 ttl=61 time=110.137 ms
+84 bytes from 192.168.1.10 icmp_seq=31 ttl=61 time=94.252 ms
+84 bytes from 192.168.1.10 icmp_seq=32 ttl=61 time=107.567 ms
+84 bytes from 192.168.1.10 icmp_seq=33 ttl=61 time=92.543 ms
+84 bytes from 192.168.1.10 icmp_seq=34 ttl=61 time=92.941 ms
+84 bytes from 192.168.1.10 icmp_seq=35 ttl=61 time=93.268 ms
+84 bytes from 192.168.1.10 icmp_seq=36 ttl=61 time=93.088 ms
+84 bytes from 192.168.1.10 icmp_seq=37 ttl=61 time=93.036 ms
+84 bytes from 192.168.1.10 icmp_seq=38 ttl=61 time=94.495 ms
+84 bytes from 192.168.1.10 icmp_seq=39 ttl=61 time=92.353 ms
+84 bytes from 192.168.1.10 icmp_seq=40 ttl=61 time=93.786 ms
+
+BR1# show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+3.3.3.3           0   FULL/  -        00:00:03    10.0.23.2       FastEthernet1/0
+
+BR1# show ip route 192.168.1.0
+Routing entry for 192.168.1.0/24
+  Known via "ospf 1", distance 110, metric 210, type intra area
+  Last update from 10.0.23.2 on FastEthernet1/0, 00:00:06 ago
+  Routing Descriptor Blocks:
+  * 10.0.23.2, from 1.1.1.1, 00:00:06 ago, via FastEthernet1/0
+      Route metric is 210, traffic share count is 1
+
+PC-BR1> trace 192.168.1.10 -P 1
+trace to 192.168.1.10, 8 hops max (ICMP), press Ctrl+C to stop
+ 1   192.168.20.1   42.222 ms  48.678 ms  15.921 ms
+ 2   10.0.23.2   61.522 ms  77.297 ms  47.266 ms
+ 3   10.0.13.1   94.616 ms  76.264 ms  78.021 ms
+ 4   192.168.1.10   92.882 ms  93.180 ms  92.550 ms
+
+PC-BR1> ping 203.0.113.1 -c 3
+84 bytes from 203.0.113.1 icmp_seq=1 ttl=253 time=101.476 ms
+84 bytes from 203.0.113.1 icmp_seq=2 ttl=253 time=172.697 ms
+84 bytes from 203.0.113.1 icmp_seq=3 ttl=253 time=197.781 ms
+
+PC-BR1> ping 192.168.1.10 -c 40 -i 200 -w 200   (HQ f0/1 comes back during this ping)
+84 bytes from 192.168.1.10 icmp_seq=1 ttl=61 time=93.710 ms
+84 bytes from 192.168.1.10 icmp_seq=2 ttl=61 time=107.063 ms
+84 bytes from 192.168.1.10 icmp_seq=3 ttl=61 time=120.180 ms
+84 bytes from 192.168.1.10 icmp_seq=4 ttl=61 time=93.027 ms
+84 bytes from 192.168.1.10 icmp_seq=5 ttl=61 time=104.011 ms
+84 bytes from 192.168.1.10 icmp_seq=6 ttl=61 time=94.481 ms
+84 bytes from 192.168.1.10 icmp_seq=7 ttl=61 time=124.051 ms
+84 bytes from 192.168.1.10 icmp_seq=8 ttl=61 time=118.176 ms
+84 bytes from 192.168.1.10 icmp_seq=9 ttl=61 time=91.003 ms
+84 bytes from 192.168.1.10 icmp_seq=10 ttl=61 time=93.866 ms
+84 bytes from 192.168.1.10 icmp_seq=11 ttl=61 time=126.495 ms
+84 bytes from 192.168.1.10 icmp_seq=12 ttl=61 time=121.901 ms
+84 bytes from 192.168.1.10 icmp_seq=13 ttl=61 time=109.510 ms
+84 bytes from 192.168.1.10 icmp_seq=14 ttl=61 time=92.559 ms
+84 bytes from 192.168.1.10 icmp_seq=15 ttl=61 time=129.993 ms
+84 bytes from 192.168.1.10 icmp_seq=16 ttl=61 time=110.258 ms
+192.168.1.10 icmp_seq=17 timeout
+192.168.1.10 icmp_seq=18 timeout
+192.168.1.10 icmp_seq=19 timeout
+84 bytes from 192.168.1.10 icmp_seq=20 ttl=61 time=148.376 ms
+84 bytes from 192.168.1.10 icmp_seq=21 ttl=61 time=87.695 ms
+84 bytes from 192.168.1.10 icmp_seq=22 ttl=61 time=110.040 ms
+84 bytes from 192.168.1.10 icmp_seq=23 ttl=61 time=85.552 ms
+84 bytes from 192.168.1.10 icmp_seq=24 ttl=61 time=126.199 ms
+192.168.1.10 icmp_seq=25 timeout
+84 bytes from 192.168.1.10 icmp_seq=26 ttl=62 time=58.933 ms
+84 bytes from 192.168.1.10 icmp_seq=27 ttl=62 time=68.876 ms
+84 bytes from 192.168.1.10 icmp_seq=28 ttl=62 time=80.804 ms
+84 bytes from 192.168.1.10 icmp_seq=29 ttl=62 time=158.035 ms
+84 bytes from 192.168.1.10 icmp_seq=30 ttl=62 time=83.928 ms
+84 bytes from 192.168.1.10 icmp_seq=31 ttl=62 time=104.514 ms
+84 bytes from 192.168.1.10 icmp_seq=32 ttl=62 time=61.247 ms
+84 bytes from 192.168.1.10 icmp_seq=33 ttl=62 time=140.437 ms
+84 bytes from 192.168.1.10 icmp_seq=34 ttl=62 time=65.981 ms
+84 bytes from 192.168.1.10 icmp_seq=35 ttl=62 time=88.153 ms
+84 bytes from 192.168.1.10 icmp_seq=36 ttl=62 time=65.894 ms
+84 bytes from 192.168.1.10 icmp_seq=37 ttl=62 time=147.952 ms
+84 bytes from 192.168.1.10 icmp_seq=38 ttl=62 time=143.368 ms
+192.168.1.10 icmp_seq=39 timeout
+84 bytes from 192.168.1.10 icmp_seq=40 ttl=62 time=91.965 ms
+
+PC-BR1> trace 192.168.1.10 -P 1
+trace to 192.168.1.10, 8 hops max (ICMP), press Ctrl+C to stop
+ 1   192.168.20.1   30.945 ms  15.596 ms  16.969 ms
+ 2   10.0.12.1   77.183 ms  49.367 ms  46.708 ms
+ 3   192.168.1.10   62.269 ms  62.906 ms  62.224 ms
